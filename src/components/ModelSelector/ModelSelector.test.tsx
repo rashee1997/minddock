@@ -1,8 +1,37 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useUiStore } from '../../stores/uiStore';
 import { ModelSelector } from './ModelSelector';
+import type { ProviderGroup } from './useModelRegistry';
+
+const STUB_GROUPS: ProviderGroup[] = [
+  {
+    provider: 'anthropic',
+    label: 'Anthropic',
+    models: [
+      { id: 'claude-sonnet-5', label: 'Claude Sonnet 5' },
+      { id: 'claude-opus-4-8', label: 'Claude Opus 4.8' },
+    ],
+  },
+  {
+    provider: 'openai',
+    label: 'OpenAI',
+    models: [{ id: 'gpt-5', label: 'GPT-5' }],
+  },
+  {
+    provider: 'local',
+    label: 'Local',
+    models: [{ id: 'llama-3', label: 'Llama 3' }],
+  },
+];
+
+// ModelSelector only renders whatever groups the registry hook returns, so its
+// tests mock that hook directly rather than exercising the real Ollama fetch
+// (that behavior has its own dedicated tests in useModelRegistry.test.ts).
+vi.mock('./useModelRegistry', () => ({
+  useModelRegistry: () => STUB_GROUPS,
+}));
 
 beforeEach(() => {
   useUiStore.setState({ activeProvider: null, activeModel: null });
