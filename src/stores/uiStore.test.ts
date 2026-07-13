@@ -34,4 +34,11 @@ describe('uiStore', () => {
 
     expect(useUiStore.getState().activeRightPanel).toBe('artifact');
   });
+
+  it('setActiveModel updates activeProvider and activeModel together', () => {
+    useUiStore.getState().setActiveModel('anthropic', 'claude-sonnet-5');
+
+    expect(useUiStore.getState().activeProvider).toBe('anthropic');
+    expect(useUiStore.getState().activeModel).toBe('claude-sonnet-5');
+  });
 });
