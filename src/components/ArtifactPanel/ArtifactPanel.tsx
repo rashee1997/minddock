@@ -13,13 +13,21 @@ export function ArtifactPanel() {
   if (activeRightPanel !== 'artifact' || !activeArtifact) return null;
 
   return (
-    <div data-testid="artifact-panel">
-      <div role="tablist" aria-label="Artifact view">
+    <div
+      data-testid="artifact-panel"
+      className="flex w-[480px] flex-shrink-0 flex-col border-l border-border-subtle bg-bg-secondary"
+    >
+      <div
+        role="tablist"
+        aria-label="Artifact view"
+        className="flex gap-1 border-b border-border-subtle p-2"
+      >
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'preview'}
           onClick={() => setTab('preview')}
+          className="rounded-[calc(var(--radius-md)-4px)] px-3 py-1 text-sm text-text-secondary aria-selected:bg-accent aria-selected:text-accent-fg"
         >
           Preview
         </button>
@@ -28,15 +36,18 @@ export function ArtifactPanel() {
           role="tab"
           aria-selected={tab === 'code'}
           onClick={() => setTab('code')}
+          className="rounded-[calc(var(--radius-md)-4px)] px-3 py-1 text-sm text-text-secondary aria-selected:bg-accent aria-selected:text-accent-fg"
         >
           Code
         </button>
       </div>
-      {tab === 'preview' ? (
-        <ArtifactFrame artifact={activeArtifact} />
-      ) : (
-        <ArtifactCodeView artifact={activeArtifact} />
-      )}
+      <div className="min-h-0 flex-1">
+        {tab === 'preview' ? (
+          <ArtifactFrame artifact={activeArtifact} />
+        ) : (
+          <ArtifactCodeView artifact={activeArtifact} />
+        )}
+      </div>
     </div>
   );
 }

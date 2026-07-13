@@ -75,7 +75,7 @@ export function ModelSelector() {
   };
 
   return (
-    <div data-testid="model-selector">
+    <div data-testid="model-selector" className="relative">
       <button
         type="button"
         ref={triggerRef}
@@ -83,14 +83,26 @@ export function ModelSelector() {
         aria-expanded={isOpen}
         aria-controls={LISTBOX_ID}
         onClick={() => setIsOpen((open) => !open)}
+        className="flex items-center gap-1.5 rounded-md border border-border-subtle bg-bg-primary px-3 py-1.5 text-sm font-medium text-text-primary hover:bg-bg-elevated"
       >
         {activeModelLabel}
+        <span aria-hidden="true" className="text-text-secondary">
+          ▾
+        </span>
       </button>
       {isOpen && (
-        <div id={LISTBOX_ID} ref={listboxRef} role="listbox" aria-label="Models">
+        <div
+          id={LISTBOX_ID}
+          ref={listboxRef}
+          role="listbox"
+          aria-label="Models"
+          className="absolute left-0 top-full z-10 mt-1 max-h-80 w-64 overflow-y-auto rounded-md border border-border-subtle bg-bg-elevated py-1 shadow-lg"
+        >
           {groups.map((group) => (
-            <div key={group.provider}>
-              <div>{group.label}</div>
+            <div key={group.provider} className="px-1 py-1">
+              <div className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+                {group.label}
+              </div>
               {group.models.map((model) => (
                 <button
                   key={model.id}
@@ -102,6 +114,7 @@ export function ModelSelector() {
                   }
                   onClick={() => handleSelect(group.provider, model.id)}
                   onKeyDown={handleOptionKeyDown}
+                  className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-text-primary hover:bg-bg-primary aria-selected:bg-accent aria-selected:text-accent-fg"
                 >
                   {model.label}
                 </button>

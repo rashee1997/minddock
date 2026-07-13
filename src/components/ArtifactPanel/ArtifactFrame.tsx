@@ -11,6 +11,7 @@ export function ArtifactFrame({ artifact }: ArtifactFrameProps) {
       title="Artifact preview"
       sandbox={ARTIFACT_SANDBOX}
       srcDoc={buildPreviewDocument(artifact)}
+      className="h-full w-full border-0 bg-white"
     />
   );
 }

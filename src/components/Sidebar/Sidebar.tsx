@@ -27,9 +27,21 @@ export function Sidebar() {
   };
 
   return (
-    <nav aria-label="Sidebar" data-state={collapsed ? 'collapsed' : 'expanded'}>
-      <button type="button" onClick={handleToggle}>
-        {collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+    <nav
+      aria-label="Sidebar"
+      data-state={collapsed ? 'collapsed' : 'expanded'}
+      className={`flex flex-shrink-0 flex-col border-r border-border-subtle bg-bg-secondary transition-[width] duration-150 ${
+        collapsed ? 'w-14' : 'w-60'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={handleToggle}
+        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        className="m-2 flex items-center gap-2 rounded-md p-2 text-sm text-text-secondary hover:bg-bg-elevated hover:text-text-primary"
+      >
+        <span aria-hidden="true">{collapsed ? '»' : '«'}</span>
+        {!collapsed && <span>Collapse sidebar</span>}
       </button>
     </nav>
   );

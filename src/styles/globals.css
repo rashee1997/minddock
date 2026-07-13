@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Bare :root duplicates the light values as a default so the app isn't
+   unstyled during the brief window before useTheme's async persisted-store
+   read resolves and sets data-theme (see src/hooks/useTheme.ts). */
+:root,
+:root[data-theme='light'] {
+  --bg-primary: #f7f8fa;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e4e6ea;
+  --text-primary: #16191d;
+  --text-secondary: #6b7078;
+  --accent: #3f6fe0;
+  --accent-fg: #ffffff;
+  --danger: #dc2626;
+  --danger-fg: #ffffff;
+  --success: #16a34a;
+  --radius-md: 10px;
+}
+
+:root[data-theme='dark'] {
+  --bg-primary: #0d0f12;
+  --bg-secondary: #16191d;
+  --bg-elevated: #1e2126;
+  --border-subtle: #2a2e35;
+  --text-primary: #eceef0;
+  --text-secondary: #9aa0a8;
+  --accent: #5b8cff;
+  --accent-fg: #0d0f12;
+  --danger: #f87171;
+  --danger-fg: #16191d;
+  --success: #4ade80;
+  --radius-md: 10px;
+}
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-success: var(--success);
+  --radius-md: var(--radius-md);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* The "fluid" part of theme switching: cross-fade instead of a hard cut. */
+* {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    fill 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

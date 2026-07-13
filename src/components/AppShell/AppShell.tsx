@@ -10,11 +10,14 @@ export interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   return (
-    <div data-testid="app-shell">
+    <div
+      data-testid="app-shell"
+      className="flex h-screen w-screen overflow-hidden bg-bg-primary text-text-primary"
+    >
       <Sidebar />
-      <div>
+      <div className="flex min-w-0 flex-1 flex-col">
         <TopBar />
-        <main>{children}</main>
+        <main className="flex min-h-0 flex-1 flex-col">{children}</main>
       </div>
       <SettingsPanel />
       <ArtifactPanel />
