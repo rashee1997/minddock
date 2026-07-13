@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Sidebar } from '../Sidebar/Sidebar';
 import { TopBar } from '../TopBar/TopBar';
+import { SettingsPanel } from '../SettingsPanel/SettingsPanel';
 import { useUiStore } from '../../stores/uiStore';
 
 export interface AppShellProps {
@@ -17,9 +18,7 @@ export function AppShell({ children }: AppShellProps) {
         <TopBar />
         <main>{children}</main>
       </div>
-      {activeRightPanel === 'settings' && (
-        <div data-testid="settings-panel">Settings</div>
-      )}
+      <SettingsPanel />
       {activeRightPanel === 'artifact' && (
         <div data-testid="artifact-panel">Artifact</div>
       )}
