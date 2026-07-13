@@ -6,7 +6,7 @@ export interface ArtifactCodeViewProps {
 
 export function ArtifactCodeView({ artifact }: ArtifactCodeViewProps) {
   return (
-    <pre>
+    <pre className="h-full overflow-auto p-4 text-sm text-text-primary">
       <code>{artifact.code}</code>
     </pre>
   );

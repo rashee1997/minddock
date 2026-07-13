@@ -12,12 +12,21 @@ export function SettingsPanel() {
   if (activeRightPanel !== 'settings') return null;
 
   return (
-    <div data-testid="settings-panel">
-      <h2>Settings</h2>
-      <ThemeToggle preference={preference} setThemePreference={setThemePreference} />
-      {KEY_PROVIDERS.map((provider) => (
-        <ProviderKeyForm key={provider} provider={provider} />
-      ))}
+    <div
+      data-testid="settings-panel"
+      className="flex w-96 flex-shrink-0 flex-col gap-6 overflow-y-auto border-l border-border-subtle bg-bg-secondary p-5"
+    >
+      <h2 className="text-lg font-semibold text-text-primary">Settings</h2>
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-medium text-text-secondary">Theme</h3>
+        <ThemeToggle preference={preference} setThemePreference={setThemePreference} />
+      </section>
+      <section className="flex flex-col gap-4">
+        <h3 className="text-sm font-medium text-text-secondary">API Keys</h3>
+        {KEY_PROVIDERS.map((provider) => (
+          <ProviderKeyForm key={provider} provider={provider} />
+        ))}
+      </section>
     </div>
   );
 }
