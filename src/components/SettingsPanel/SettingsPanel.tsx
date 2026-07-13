@@ -1,4 +1,4 @@
-import { useTheme } from '../../hooks/useTheme';
+import { useThemeContext } from '../../contexts/ThemeContext';
 import { useUiStore } from '../../stores/uiStore';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import { ProviderKeyForm } from './ProviderKeyForm';
@@ -7,7 +7,7 @@ const KEY_PROVIDERS = ['anthropic', 'openai'];
 
 export function SettingsPanel() {
   const activeRightPanel = useUiStore((state) => state.activeRightPanel);
-  const { preference, setThemePreference } = useTheme();
+  const { preference, setThemePreference } = useThemeContext();
 
   if (activeRightPanel !== 'settings') return null;
 

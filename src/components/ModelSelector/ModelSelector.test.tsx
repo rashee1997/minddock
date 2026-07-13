@@ -77,4 +77,35 @@ describe('ModelSelector', () => {
       screen.getByRole('option', { name: 'Claude Sonnet 5' })
     ).toHaveAttribute('aria-selected', 'false');
   });
+
+  it('the trigger button is wired to the listbox via aria-expanded/aria-controls/aria-haspopup', async () => {
+    const user = userEvent.setup();
+    render(<ModelSelector />);
+
+    const trigger = screen.getByRole('button', { name: 'Select model' });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'listbox');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(trigger);
+
+    const listbox = screen.getByRole('listbox');
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(trigger).toHaveAttribute('aria-controls', listbox.id);
+  });
+
+  it('opening the dropdown focuses an option, and arrow keys move focus between options', async () => {
+    const user = userEvent.setup();
+    render(<ModelSelector />);
+
+    await user.click(screen.getByRole('button', { name: 'Select model' }));
+
+    expect(screen.getByRole('option', { name: 'Claude Sonnet 5' })).toHaveFocus();
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Claude Opus 4.8' })).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Select model' })).toHaveFocus();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
 });

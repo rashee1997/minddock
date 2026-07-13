@@ -2,12 +2,21 @@ import { act, render, screen } from '@testing-library/react';
 import { mockWindows } from '@tauri-apps/api/mocks';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { ThemeProvider } from '../../contexts/ThemeContext';
 import type { DetectedArtifact } from '../../lib/detectArtifact';
 import { useUiStore } from '../../stores/uiStore';
 import { mockMatchMedia, trackedMockIPC } from '../../test/tauriMocks';
 import { AppShell } from './AppShell';
 
 const SAMPLE_ARTIFACT: DetectedArtifact = { kind: 'html', code: '<p>hi</p>' };
+
+function renderAppShell() {
+  return render(
+    <ThemeProvider>
+      <AppShell />
+    </ThemeProvider>
+  );
+}
 
 beforeEach(() => {
   useUiStore.setState({
@@ -24,7 +33,7 @@ describe('AppShell', () => {
   it('opening Settings while an artifact panel is open closes the artifact panel', async () => {
     useUiStore.getState().openArtifact(SAMPLE_ARTIFACT);
     const user = userEvent.setup();
-    render(<AppShell />);
+    renderAppShell();
 
     expect(screen.getByTestId('artifact-panel')).toBeInTheDocument();
 
@@ -36,7 +45,7 @@ describe('AppShell', () => {
 
   it('opening an artifact panel while Settings is open closes Settings', () => {
     useUiStore.getState().openSettings();
-    render(<AppShell />);
+    renderAppShell();
 
     expect(screen.getByTestId('settings-panel')).toBeInTheDocument();
 

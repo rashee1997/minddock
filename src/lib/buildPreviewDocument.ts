@@ -26,7 +26,12 @@ export function buildPreviewDocument(artifact: DetectedArtifact): string {
     <div id="root"></div>
     <script type="text/babel">
 ${artifact.code}
-      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+      const __root = document.getElementById('root');
+      if (typeof App === 'function') {
+        ReactDOM.createRoot(__root).render(<App />);
+      } else {
+        __root.textContent = 'Preview error: this artifact does not export an "App" component.';
+      }
     </script>
   </body>
 </html>`;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { keychain } from '../../lib/keychain';
+import { getProviderTestUrl } from '../../lib/providerRegistry';
 import { testProviderConnection } from '../../lib/testProviderConnection';
 
 export interface ProviderKeyFormProps {
@@ -24,7 +25,7 @@ export function ProviderKeyForm({ provider }: ProviderKeyFormProps) {
 
   const handleTestConnection = async () => {
     setTestStatus('testing');
-    const success = await testProviderConnection(provider, apiKey);
+    const success = await testProviderConnection(getProviderTestUrl(provider), apiKey);
     setTestStatus(success ? 'success' : 'error');
   };
 

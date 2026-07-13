@@ -1,9 +1,9 @@
 export async function testProviderConnection(
-  provider: string,
+  testUrl: string,
   apiKey: string
 ): Promise<boolean> {
   try {
-    const response = await fetch(`https://api.${provider}.com/v1/models`, {
+    const response = await fetch(testUrl, {
       headers: { Authorization: `Bearer ${apiKey}` },
     });
     return response.ok;

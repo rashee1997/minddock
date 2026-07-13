@@ -33,4 +33,14 @@ describe('buildPreviewDocument', () => {
   it('the generated sandbox attribute is exactly "allow-scripts" - never includes allow-same-origin', () => {
     expect(ARTIFACT_SANDBOX).toBe('allow-scripts');
   });
+
+  it('a React artifact that never defines "App" renders a fallback message instead of throwing', () => {
+    const srcDoc = buildPreviewDocument({
+      kind: 'react',
+      code: 'const greeting = "no component here";',
+    });
+
+    expect(srcDoc).toContain("typeof App === 'function'");
+    expect(srcDoc).toContain('Preview error');
+  });
 });
