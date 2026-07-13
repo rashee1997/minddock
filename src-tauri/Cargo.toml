@@ -1,0 +1,30 @@
+[package]
+name = "minddock"
+version = "0.1.0"
+description = "MindDock — local-first AI chat client"
+edition = "2021"
+rust-version = "1.75"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Keychain backend varies per OS: native secure stores where the platform
+# provides one, falling back to nothing in production (tests always use
+# keyring::mock, set explicitly in the test module — see commands/keychain.rs).
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", features = ["apple-native"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3.6", features = ["windows-native"] }
+
+# async-secret-service + crypto-rust keeps this pure-Rust (zbus, no libdbus-sys),
+# so `cargo build`/`cargo test` don't need libdbus-1-dev installed on the box.
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", features = ["async-secret-service", "crypto-rust", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread"] }
