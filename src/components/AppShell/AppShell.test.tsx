@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { mockWindows } from '@tauri-apps/api/mocks';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DetectedArtifact } from '../../lib/detectArtifact';
@@ -15,6 +16,7 @@ beforeEach(() => {
     activeArtifact: null,
   });
   mockMatchMedia(false);
+  mockWindows('main');
   trackedMockIPC(() => null);
 });
 
