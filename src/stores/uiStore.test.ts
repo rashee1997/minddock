@@ -41,4 +41,13 @@ describe('uiStore', () => {
     expect(useUiStore.getState().activeProvider).toBe('anthropic');
     expect(useUiStore.getState().activeModel).toBe('claude-sonnet-5');
   });
+
+  it('openArtifact stores the artifact payload alongside opening the panel', () => {
+    const artifact = { kind: 'html' as const, code: '<h1>Hi</h1>' };
+
+    useUiStore.getState().openArtifact(artifact);
+
+    expect(useUiStore.getState().activeRightPanel).toBe('artifact');
+    expect(useUiStore.getState().activeArtifact).toEqual(artifact);
+  });
 });

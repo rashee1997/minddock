@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { DetectedArtifact } from '../lib/detectArtifact';
 
 export type RightPanel = 'none' | 'settings' | 'artifact';
 
@@ -7,8 +8,9 @@ export interface UiState {
   sidebarCollapsed: boolean;
   activeProvider: string | null;
   activeModel: string | null;
+  activeArtifact: DetectedArtifact | null;
   openSettings: () => void;
-  openArtifact: () => void;
+  openArtifact: (artifact?: DetectedArtifact) => void;
   closeRightPanel: () => void;
   toggleSidebarCollapsed: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
@@ -20,8 +22,13 @@ export const useUiStore = create<UiState>((set) => ({
   sidebarCollapsed: false,
   activeProvider: null,
   activeModel: null,
+  activeArtifact: null,
   openSettings: () => set({ activeRightPanel: 'settings' }),
-  openArtifact: () => set({ activeRightPanel: 'artifact' }),
+  openArtifact: (artifact) =>
+    set((state) => ({
+      activeRightPanel: 'artifact',
+      activeArtifact: artifact ?? state.activeArtifact,
+    })),
   closeRightPanel: () => set({ activeRightPanel: 'none' }),
   toggleSidebarCollapsed: () =>
     set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),

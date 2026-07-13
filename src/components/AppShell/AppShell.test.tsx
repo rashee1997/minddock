@@ -1,19 +1,26 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+import type { DetectedArtifact } from '../../lib/detectArtifact';
 import { useUiStore } from '../../stores/uiStore';
 import { mockMatchMedia, trackedMockIPC } from '../../test/tauriMocks';
 import { AppShell } from './AppShell';
 
+const SAMPLE_ARTIFACT: DetectedArtifact = { kind: 'html', code: '<p>hi</p>' };
+
 beforeEach(() => {
-  useUiStore.setState({ activeRightPanel: 'none', sidebarCollapsed: false });
+  useUiStore.setState({
+    activeRightPanel: 'none',
+    sidebarCollapsed: false,
+    activeArtifact: null,
+  });
   mockMatchMedia(false);
   trackedMockIPC(() => null);
 });
 
 describe('AppShell', () => {
   it('opening Settings while an artifact panel is open closes the artifact panel', async () => {
-    useUiStore.getState().openArtifact();
+    useUiStore.getState().openArtifact(SAMPLE_ARTIFACT);
     const user = userEvent.setup();
     render(<AppShell />);
 
@@ -32,7 +39,7 @@ describe('AppShell', () => {
     expect(screen.getByTestId('settings-panel')).toBeInTheDocument();
 
     act(() => {
-      useUiStore.getState().openArtifact();
+      useUiStore.getState().openArtifact(SAMPLE_ARTIFACT);
     });
 
     expect(screen.queryByTestId('settings-panel')).not.toBeInTheDocument();
